@@ -188,7 +188,15 @@ tests/Jellyfin.Plugin.IntroHater.Tests/   xUnit tests for Core + Api
   machine plain `dotnet test` works.)
 - ✅ IntroHater request/response shapes verified against the server source
   (`src/routes/v1.js`, `src/middleware/apiAuth.js`, swagger config).
-- ❌ **Not yet run inside a live Jellyfin server** — provider discovery,
-  per-library enablement, the config page rendering, the scheduled task,
-  and an actual client Skip button still need an end-to-end pass on a real
-  10.10+ install before this is called done.
+- ✅ **Loaded inside a live Jellyfin 10.10.7 server** (Docker,
+  2026-12-15): the server logged `Loaded assembly
+  Jellyfin.Plugin.IntroHater, Version=1.0.0.0` and `Loaded plugin:
+  IntroHater 1.0.0.0` with no errors, and the "Sync IntroHater segments"
+  scheduled task registered its daily 03:00 trigger — so plugin
+  discovery, service registration, and the scheduled task are verified
+  end-to-end.
+- ❌ **Not yet verified with real media** — per-library provider
+  enablement, the config page rendering in Dashboard, an actual segment
+  lookup against a scanned library item, and a client Skip button still
+  need an end-to-end pass with a real library before this is called
+  fully done.
