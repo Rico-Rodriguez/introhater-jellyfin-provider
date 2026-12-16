@@ -181,7 +181,11 @@ tests/Jellyfin.Plugin.IntroHater.Tests/   xUnit tests for Core + Api
   (`dotnet build -c Release`: 0 errors, 0 warnings).
 - ✅ Unit tests cover video-id construction, label→type mapping, tick
   conversion, API response parsing (per-item array, export pagination,
-  changes), and cache merge/persistence.
+  changes), and cache merge/persistence — **52/52 passing**. (In the
+  sandbox this was built in, the vstest testhost handshake itself hangs,
+  so the suite was executed with the official xUnit console runner
+  (2.9.2) against the `dotnet test`-built test assembly; on a normal dev
+  machine plain `dotnet test` works.)
 - ✅ IntroHater request/response shapes verified against the server source
   (`src/routes/v1.js`, `src/middleware/apiAuth.js`, swagger config).
 - ❌ **Not yet run inside a live Jellyfin server** — provider discovery,
